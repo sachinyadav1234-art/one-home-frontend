@@ -44,6 +44,8 @@ one-home/
 │       ├── home.js            # "What needs attention today" view
 │       ├── clientCall.js      # "Before the client call" pre-call brief view
 │       └── tools.js           # Clients directory + Projects, Finance, Hiring & Sales tables
+├── server.mjs                 # Zero-dependency local dev server for `npm run dev`
+├── package.json               # Defines `npm run dev` / `npm start` (no node_modules needed)
 └── README.md
 ```
 
@@ -116,14 +118,14 @@ Every item also carries normalized workflow fields (`waitingOn`: `'client' | 'us
 Because the app uses native ES modules (`<script type="module">`), serve the folder over HTTP rather than opening `file://` directly:
 
 ```bash
-# Option 1: Python 3
+# Option 1: npm (zero dependencies — no npm install needed)
+npm run dev
+
+# Option 2: Python 3
 python -m http.server 8000
 
-# Option 2: Node.js
+# Option 3: npx serve
 npx serve .
-
-# Option 3: VS Code
-# Install the "Live Server" extension and click "Go Live"
 ```
 
 Then open:
