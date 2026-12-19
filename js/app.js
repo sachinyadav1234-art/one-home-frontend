@@ -22,10 +22,18 @@ import {
   renderButton,
   renderSelect,
   renderStatusTag,
-  renderCard,
   renderEmptyState,
-  renderAlert,
 } from './components.js';
+import { getClientById, getUrgentCountsByModule, getAttentionItems } from './data.js';
+import { renderHomeView } from './views/home.js';
+import { renderClientCallView } from './views/clientCall.js';
+import {
+  renderClientsDirectoryView,
+  renderProjectsView,
+  renderFinanceView,
+  renderHiringView,
+  renderSalesView,
+} from './views/tools.js';
 
 let currentTheme = initTheme();
 let activeRole = getActiveRole();
@@ -38,6 +46,8 @@ function renderSidebar() {
 
   const visibleModules = MODULES.filter((m) => canAccessModule(activeRole, m.key));
   const lockedModules = MODULES.filter((m) => !canAccessModule(activeRole, m.key));
+  const urgentCounts = getUrgentCountsByModule(activeRole.modules);
+  const homeUrgentTotal = getAttentionItems(activeRole.modules).filter((i) => i.urgency <= 2).length;
 
   const homeActive = route.name === 'home' ? 'aria-current="page"' : '';
 
@@ -54,6 +64,7 @@ function renderSidebar() {
       <a href="#/home" class="nav-link" ${homeActive}>
         ${icon('home', 'icon')}
         <span class="nav-link-label">Home</span>
+        ${homeUrgentTotal > 0 ? `<span class="nav-badge nav-badge--urgent" aria-label="${homeUrgentTotal} urgent or due today">${homeUrgentTotal}</span>` : ''}
       </a>
     </nav>
 
@@ -62,11 +73,12 @@ function renderSidebar() {
       ${visibleModules
         .map((mod) => {
           const isActive = route.module === mod.key ? 'aria-current="page"' : '';
+          const badgeCount = urgentCounts[mod.key] || 0;
           return `
             <a href="${mod.route}" class="nav-link" ${isActive}>
               ${icon(mod.icon, 'icon')}
               <span class="nav-link-label">${escapeHtml(mod.label)}</span>
-              <span class="domain-dot domain-dot--${mod.key}" aria-hidden="true"></span>
+              ${badgeCount > 0 ? `<span class="nav-badge">${badgeCount}</span>` : `<span class="domain-dot domain-dot--${mod.key}" aria-hidden="true"></span>`}
             </a>
           `;
         })
@@ -167,10 +179,11 @@ function getBreadcrumbs(route) {
     return [{ label: 'Home' }];
   }
   if (route.name === 'client-call') {
+    const client = getClientById(route.params.clientId);
     return [
       { label: 'Home', href: '#/home' },
       { label: 'Clients', href: '#/clients' },
-      { label: route.params.clientId.replaceAll('-', ' ') },
+      { label: client ? client.name : 'Client brief' },
     ];
   }
   const mod = getModuleMeta(route.module);
@@ -436,47 +449,6 @@ function renderLockedView(moduleKey) {
   `;
 }
 
-function renderShellPlaceholder(route) {
-  const isHome = route.name === 'home';
-  const mod = getModuleMeta(route.module);
-  const title = isHome ? 'One Home' : mod ? mod.label : route.name;
-  const subtitle = isHome
-    ? 'Navigation shell ready. Next step connects shared sample data and the attention feed.'
-    : mod
-      ? mod.desc
-      : '';
-
-  return `
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">${escapeHtml(title)}</h1>
-        <p class="page-subtitle">${escapeHtml(subtitle)}</p>
-      </div>
-      <div class="page-actions">
-        ${renderStatusTag({ label: `${activeRole.modules.length} of 5 tools active`, tone: activeRole.modules.length === 5 ? 'success' : 'warning' })}
-      </div>
-    </div>
-
-    ${
-      activeRole.modules.length < MODULES.length
-        ? renderAlert({
-            tone: 'warning',
-            compact: true,
-            title: `Viewing as ${activeRole.shortName} (${activeRole.person})`,
-            description: `Restricted tools are currently ${restrictedMode === 'lock' ? 'shown locked' : 'hidden'} in navigation.`,
-          })
-        : ''
-    }
-
-    ${renderCard({
-      title: 'Role & navigation check',
-      subtitle: 'Try switching roles in the sidebar (or Menu on phone)',
-      bodyHtml: `<p style="margin: 0; color: var(--color-text-secondary);">Active route: <code class="mono">#/${escapeHtml(route.name)}</code>. Enabled modules: ${activeRole.modules.map((k) => renderStatusTag({ label: getModuleMeta(k)?.label || k, tone: 'info' })).join(' ')}</p>`,
-      footerHtml: '<a href="#/clients/northwind-labs">Preview client route →</a>',
-    })}
-  `;
-}
-
 function renderMain(route) {
   const main = document.getElementById('main-content');
   if (!canAccessModule(activeRole, route.module)) {
@@ -491,7 +463,31 @@ function renderMain(route) {
     return;
   }
 
-  main.innerHTML = renderShellPlaceholder(route);
+  switch (route.name) {
+    case 'home':
+      renderHomeView(main, activeRole);
+      break;
+    case 'client-call':
+      renderClientCallView(main, route.params.clientId, activeRole);
+      break;
+    case 'clients':
+      renderClientsDirectoryView(main, activeRole);
+      break;
+    case 'projects':
+      renderProjectsView(main, activeRole);
+      break;
+    case 'finance':
+      renderFinanceView(main, activeRole);
+      break;
+    case 'hiring':
+      renderHiringView(main, activeRole);
+      break;
+    case 'sales':
+      renderSalesView(main, activeRole);
+      break;
+    default:
+      renderHomeView(main, activeRole);
+  }
 }
 
 function renderApp() {
