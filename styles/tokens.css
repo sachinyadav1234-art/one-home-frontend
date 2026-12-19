@@ -1,0 +1,249 @@
+/* ==========================================================================
+   One Home — Design Tokens
+   Single source of truth for colour, typography, spacing, radius, elevation.
+   Light theme is default; dark theme activates via [data-theme="dark"].
+   ========================================================================== */
+
+:root {
+  /* --- Primitive Brand Palette (Spruce) --- */
+  --spruce-50: #e9f5f2;
+  --spruce-100: #cfeae4;
+  --spruce-200: #a1d5c9;
+  --spruce-400: #4bb39d;
+  --spruce-500: #298a76;
+  --spruce-600: #1f6b5c;
+  --spruce-700: #175247;
+  --spruce-800: #113c34;
+  --spruce-900: #0c2924;
+
+  /* --- Primitive Warm Neutrals --- */
+  --neutral-0: #ffffff;
+  --neutral-25: #fcfbf9;
+  --neutral-50: #f7f6f3;
+  --neutral-100: #f0eee9;
+  --neutral-150: #e7e4dc;
+  --neutral-200: #dedad0;
+  --neutral-300: #c8c3b8;
+  --neutral-400: #8e949c;
+  --neutral-500: #5f6670;
+  --neutral-600: #4a5058;
+  --neutral-700: #2e3339;
+  --neutral-800: #1f2328;
+  --neutral-850: #181b1e;
+  --neutral-900: #121417;
+  --neutral-950: #0b0d0f;
+
+  /* --- Semantic Tokens (Light Theme) --- */
+  --color-bg-canvas: var(--neutral-50);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-surface-subtle: var(--neutral-25);
+  --color-bg-sunken: var(--neutral-100);
+  --color-bg-hover: #eae7e0;
+  --color-bg-selected: var(--spruce-50);
+  --color-bg-overlay: rgba(18, 20, 23, 0.45);
+
+  --color-text-primary: #17191c;
+  --color-text-secondary: #4e545d;
+  --color-text-muted: #666d76;
+  --color-text-inverse: #ffffff;
+  --color-text-link: var(--spruce-600);
+
+  --color-border-subtle: #e7e4dc;
+  --color-border-default: #d8d3c9;
+  --color-border-strong: #b6b0a3;
+
+  --color-accent: var(--spruce-600);
+  --color-accent-hover: var(--spruce-700);
+  --color-accent-soft: var(--spruce-50);
+  --color-accent-border: #b6dcd3;
+  --color-accent-text: #165145;
+
+  /* --- Status Tokens (Light Theme — WCAG AA verified >= 4.5:1) --- */
+  --color-status-urgent-bg: #fdf1f0;
+  --color-status-urgent-border: #f4c7c3;
+  --color-status-urgent-text: #a51c13;
+  --color-status-urgent-solid: #b42318;
+
+  --color-status-warning-bg: #fef4e3;
+  --color-status-warning-border: #f2cf94;
+  --color-status-warning-text: #864303;
+  --color-status-warning-solid: #a35205;
+
+  --color-status-info-bg: #eef4fd;
+  --color-status-info-border: #bdd2f6;
+  --color-status-info-text: #1c4791;
+  --color-status-info-solid: #1f53ad;
+
+  --color-status-success-bg: #eaf7ef;
+  --color-status-success-border: #b5dfc4;
+  --color-status-success-text: #155c32;
+  --color-status-success-solid: #196e3c;
+
+  --color-status-neutral-bg: #efede8;
+  --color-status-neutral-border: #d8d4ca;
+  --color-status-neutral-text: #474d56;
+  --color-status-neutral-solid: #555c66;
+
+  --color-status-blocked-bg: #f5effa;
+  --color-status-blocked-border: #dbc7ee;
+  --color-status-blocked-text: #5b2d86;
+  --color-status-blocked-solid: #69369b;
+
+  /* --- Tool / Domain Marker Dots (muted, scannable) --- */
+  --color-domain-projects: #1f53ad;
+  --color-domain-clients: #1f6b5c;
+  --color-domain-finance: #9a4e04;
+  --color-domain-hiring: #69369b;
+  --color-domain-sales: #b42318;
+
+  /* --- Typography --- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.012em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- Spacing Scale (4px base grid) --- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* --- Radii --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-xs: 0 1px 2px rgba(18, 20, 23, 0.05);
+  --shadow-sm: 0 1px 3px rgba(18, 20, 23, 0.07), 0 1px 2px rgba(18, 20, 23, 0.04);
+  --shadow-md: 0 6px 18px rgba(18, 20, 23, 0.09), 0 2px 6px rgba(18, 20, 23, 0.04);
+
+  /* --- Focus Ring --- */
+  --focus-ring: 0 0 0 2px var(--color-bg-surface), 0 0 0 4px var(--color-accent);
+  --focus-ring-danger: 0 0 0 2px var(--color-bg-surface), 0 0 0 4px var(--color-status-urgent-solid);
+
+  /* --- Layout Dimensions --- */
+  --sidebar-width: 248px;
+  --topbar-height: 56px;
+  --bottombar-height: 64px;
+  --content-max-width: 1180px;
+
+  /* --- Motion --- */
+  --transition-fast: 130ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 190ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Z-index layers --- */
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-nav: 40;
+  --z-modal: 60;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   Carefully calibrated slate tones with WCAG AA+ text contrast.
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-bg-canvas: #101214;
+  --color-bg-surface: #171a1e;
+  --color-bg-surface-subtle: #1c2025;
+  --color-bg-sunken: #21252b;
+  --color-bg-hover: #262b33;
+  --color-bg-selected: #162e29;
+  --color-bg-overlay: rgba(0, 0, 0, 0.68);
+
+  --color-text-primary: #edf0f2;
+  --color-text-secondary: #b4bac2;
+  --color-text-muted: #939aa4;
+  --color-text-inverse: #0e1715;
+  --color-text-link: #64cbb4;
+
+  --color-border-subtle: #242930;
+  --color-border-default: #2f353e;
+  --color-border-strong: #464e5a;
+
+  --color-accent: #4ab69f;
+  --color-accent-hover: #64cbb4;
+  --color-accent-soft: #152d28;
+  --color-accent-border: #255249;
+  --color-accent-text: #7ed8c4;
+
+  /* --- Status Tokens (Dark Theme — WCAG AA verified >= 4.5:1) --- */
+  --color-status-urgent-bg: #351817;
+  --color-status-urgent-border: #632826;
+  --color-status-urgent-text: #ffb1aa;
+  --color-status-urgent-solid: #e35d53;
+
+  --color-status-warning-bg: #31230c;
+  --color-status-warning-border: #5f4214;
+  --color-status-warning-text: #f7cd82;
+  --color-status-warning-solid: #dc9826;
+
+  --color-status-info-bg: #15233b;
+  --color-status-info-border: #294473;
+  --color-status-info-text: #9fc2fb;
+  --color-status-info-solid: #5d94f0;
+
+  --color-status-success-bg: #122a1c;
+  --color-status-success-border: #225436;
+  --color-status-success-text: #86e2a7;
+  --color-status-success-solid: #3cb369;
+
+  --color-status-neutral-bg: #23272e;
+  --color-status-neutral-border: #363c46;
+  --color-status-neutral-text: #c7cdd5;
+  --color-status-neutral-solid: #8b949e;
+
+  --color-status-blocked-bg: #281b36;
+  --color-status-blocked-border: #4c3368;
+  --color-status-blocked-text: #d7b7f5;
+  --color-status-blocked-solid: #a570dc;
+
+  /* --- Tool / Domain Marker Dots --- */
+  --color-domain-projects: #74a6f7;
+  --color-domain-clients: #5ac4ad;
+  --color-domain-finance: #f0b354;
+  --color-domain-hiring: #c498f0;
+  --color-domain-sales: #f58a82;
+
+  /* --- Shadows --- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.52);
+
+  color-scheme: dark;
+}

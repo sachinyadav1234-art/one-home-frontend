@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Home — Design System</title>
+    <meta
+      name="description"
+      content="Tokens, typography, spacing, and core components powering the One Home workspace."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('one-home-theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/design-system.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#ds-content">Skip to design system content</a>
+
+    <header class="ds-header">
+      <div class="ds-header-inner">
+        <a href="./index.html" class="ds-brand" aria-label="Back to One Home app">
+          <span class="ds-logo" aria-hidden="true">OH</span>
+          <span class="ds-brand-title">One Home · Design System</span>
+        </a>
+        <div class="ds-header-actions" id="ds-header-actions"></div>
+      </div>
+    </header>
+
+    <div class="ds-layout">
+      <nav class="ds-toc" aria-label="Design system sections">
+        <div class="ds-toc-label">Foundations</div>
+        <a href="#palette">Colour palette</a>
+        <a href="#typography">Type scale</a>
+        <a href="#spacing">Spacing &amp; radii</a>
+        <div class="ds-toc-label">Components (8)</div>
+        <a href="#comp-button">1. Button</a>
+        <a href="#comp-input">2. Input</a>
+        <a href="#comp-table-row">3. Table row</a>
+        <a href="#comp-status-tag">4. Status tag</a>
+        <a href="#comp-card">5. Card</a>
+        <a href="#comp-tabs">6. Tabs</a>
+        <a href="#comp-empty-state">7. Empty state</a>
+        <a href="#comp-alert">8. Alert</a>
+      </nav>
+
+      <main class="ds-main" id="ds-content"></main>
+    </div>
+
+    <script type="module" src="./js/design-system-page.js"></script>
+  </body>
+</html>
