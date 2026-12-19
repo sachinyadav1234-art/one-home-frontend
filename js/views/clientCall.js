@@ -302,6 +302,7 @@ export function renderClientCallView(container, clientId, activeRole) {
               id: 'brief-client-switcher',
               size: 'sm',
               value: client.id,
+              ariaLabel: 'Switch client brief',
               options: CLIENTS.map((c) => ({
                 value: c.id,
                 label: c.nextCall?.isSoon ? `${c.name} (10m!)` : c.name,
@@ -431,7 +432,6 @@ export function renderClientCallView(container, clientId, activeRole) {
   // Client switcher
   const switcher = container.querySelector('#brief-client-switcher');
   if (switcher) {
-    switcher.setAttribute('aria-label', 'Switch client brief');
     switcher.addEventListener('change', (e) => navigateTo(`#/clients/${e.target.value}`));
   }
 

@@ -75,7 +75,7 @@ function renderAttentionList(items, canAccessClients) {
             <div class="attention-title">${escapeHtml(item.title)}</div>
             <div class="attention-desc">${escapeHtml(item.description)}</div>
           </div>
-          <div class="attention-row-meta" style="display: contents;">
+          <div class="attention-row-meta">
             <div>${renderDomainBadge(item.module)}</div>
             <div>${renderUrgencyBadge(item)}</div>
             <div class="inline-meta" style="flex-direction: column; align-items: flex-start; gap: 2px;">

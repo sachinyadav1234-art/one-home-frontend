@@ -461,6 +461,10 @@
   box-shadow: inset 3px 0 0 var(--color-status-warning-solid);
 }
 
+.attention-row-meta {
+  display: contents;
+}
+
 .attention-title {
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
@@ -818,7 +822,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .attention-row-meta .inline-meta {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
   }
 
   .stats-grid {
@@ -851,6 +861,14 @@
   .page-title,
   .brief-title {
     font-size: var(--text-xl);
+  }
+
+  .brief-hero {
+    gap: var(--space-2);
+  }
+
+  .quote-card .card-body {
+    padding: var(--space-3);
   }
 
   .wait-split {

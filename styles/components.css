@@ -246,6 +246,10 @@ a:hover {
   box-shadow: var(--focus-ring-danger);
 }
 
+[data-theme="dark"] .btn-danger {
+  color: #0e1012;
+}
+
 /* Loading state */
 .btn.is-loading {
   cursor: progress;

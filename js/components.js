@@ -73,6 +73,7 @@ export function renderInput({
   required = false,
   disabled = false,
   size = 'md',
+  ariaLabel = '',
   attrs = '',
   className = '',
 }) {
@@ -99,6 +100,7 @@ export function renderInput({
           class="${inputClasses}"
           value="${escapeHtml(value)}"
           placeholder="${escapeHtml(placeholder)}"
+          ${ariaLabel ? `aria-label="${escapeHtml(ariaLabel)}"` : ''}
           ${required ? 'required' : ''}
           ${disabled ? 'disabled' : ''}
           ${hasError ? 'aria-invalid="true"' : ''}
@@ -120,6 +122,7 @@ export function renderSelect({
   error = '',
   disabled = false,
   size = 'md',
+  ariaLabel = '',
   attrs = '',
 }) {
   const hasError = Boolean(error);
@@ -129,7 +132,7 @@ export function renderSelect({
   return `
     <div class="field ${hasError ? 'has-error' : ''}">
       ${label ? `<label class="field-label" for="${escapeHtml(id)}">${escapeHtml(label)}</label>` : ''}
-      <select id="${escapeHtml(id)}" class="${selectClasses}" ${disabled ? 'disabled' : ''} ${hasError ? 'aria-invalid="true"' : ''} ${helperId ? `aria-describedby="${escapeHtml(helperId)}"` : ''} ${attrs}>
+      <select id="${escapeHtml(id)}" class="${selectClasses}" ${ariaLabel ? `aria-label="${escapeHtml(ariaLabel)}"` : ''} ${disabled ? 'disabled' : ''} ${hasError ? 'aria-invalid="true"' : ''} ${helperId ? `aria-describedby="${escapeHtml(helperId)}"` : ''} ${attrs}>
         ${options
           .map(
             (opt) =>
